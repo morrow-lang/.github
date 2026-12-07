@@ -44,7 +44,7 @@ In production inside [zdeck](https://github.com/niklas-heer/zdeck), Morrow runs 
 - **16 pure standard library modules** (individually feature-gated in Rust): `std.data`, `std.json`, `std.yaml`, `std.toml`, `std.kdl`, `std.ini`, `std.duration`, `std.size`, `std.net`, `std.url`, `std.regex` (linear-time Thompson NFA), `std.semver`, `std.math`, `std.text`, `std.path`, `std.encoding`.
 - **Single-binary toolchain (`morrow`):** compiler, VM, formatter, `morrow test` with `mock`s, `morrow config eval|diff|schema`, `morrow reach`, `morrow replay`, `morrow bindgen --lang rust`, `morrow explain`, `morrow fix`, and zero-dependency `morrow lsp`.
 - **Editor integrations:** Tree-sitter grammar, VS Code extension (`.vsix`), Zed extension, plus Neovim and Helix configs.
-- **Zero-import WebAssembly:** Try the real compiler, all 16 stdlib modules, stepped VM, and config materializer live in your browser at [**morrow-lang.org/playground**](https://morrow-lang.org/playground) (`0` WASM host imports, ~379 KiB gzipped).
+- **Zero-import WebAssembly:** Try the real compiler, all 16 stdlib modules, stepped VM, and config materializer live in your browser at [**morrow-lang.org/playground**](https://morrow-lang.org/playground) (`0` WASM host imports, ~382 KiB gzipped).
 
 ## Quickstart
 
@@ -60,7 +60,7 @@ morrow config schema deploy.mr
 
 # Audit static host capabilities or generate typed Rust host bindings
 morrow reach --lib zdeck=examples/zdeck.mr examples/zdeck_completer.mr
-morrow bindgen --lang rust --mode stepped --interface examples/zdeck.mr --exports examples/zdeck_completer.mr --out src/bindings.rs
+morrow bindgen --lang rust --mode stepped --interface examples/zdeck.mr --out src/bindings.rs
 ```
 
 ## Repositories
