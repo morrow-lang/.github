@@ -1,81 +1,71 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/morrow-lang/morrow/main/docs/assets/morrow-logo-dark.svg">
-    <img src="https://raw.githubusercontent.com/morrow-lang/morrow/main/docs/assets/morrow-logo.svg" alt="Morrow logo" width="112" height="112">
-  </picture>
+  <img src="https://raw.githubusercontent.com/morrow-lang/morrow/main/docs/assets/header.png" alt="Morrow: Prove, Pause, Replay" width="100%">
 </p>
 
 <h1 align="center">Morrow</h1>
 
 <p align="center">
-  <strong>Readable code. Native programs.</strong>
+  <strong>A tiny, statically typed, deterministic, sandboxed embeddable scripting and configuration language.</strong>
 </p>
 
 <p align="center">
-  A statically typed, functional programming language with Python-like syntax
-  that compiles to native executables.
+  <a href="https://morrow-lang.org"><strong>Website</strong></a> ·
+  <a href="https://morrow-lang.org/playground"><strong>Live Playground (WASM)</strong></a> ·
+  <a href="https://morrow-lang.org/config"><strong>Config Studio</strong></a> ·
+  <a href="https://morrow-lang.org/docs"><strong>Docs</strong></a> ·
+  <a href="https://github.com/morrow-lang/morrow/releases/latest"><strong>Releases</strong></a>
 </p>
 
-<p align="center">
-  <a href="https://morrow-lang.org"><strong>morrow-lang.org</strong></a> ·
-  <a href="https://github.com/morrow-lang/morrow">Compiler</a> ·
-  <a href="https://github.com/morrow-lang/morrow/blob/main/docs/LANGUAGE_GUIDE.md">Language guide</a> ·
-  <a href="https://github.com/morrow-lang/morrow/tree/main/examples">Examples</a> ·
-  <a href="https://github.com/morrow-lang/morrow/blob/main/ROADMAP.md">Roadmap</a>
-</p>
+Morrow compiles a small, statically typed language to 32-bit bytecode and runs it on a zero-dependency `#![no_std]` virtual machine. Embed it in **Rust, C, C++, Zig, Go, Python, Swift, or WebAssembly**, or use `morrow config` to evaluate typed configuration files into deterministic **JSON, YAML, TOML, KDL, and JSON Schema**.
 
-```rust
-fn greet(name: String) -> String:
-    "Hello, {name}!"
+## Prove, Pause, Replay
 
-fn main():
-    println(greet("Morrow"))
-```
+1. **Prove before running.** Static typechecking, exhaustiveness checks, and bytecode-level capability auditing (`morrow reach`) tell hosts every `extern fn` an export can reach before executing a single instruction.
+2. **Pause and cancel anywhere.** Execute in bounded instruction slices (`start` / `resume` / `cancel`) with deferred host calls that suspend cleanly without re-entrant callbacks.
+3. **Replay bit for bit.** Zero ambient I/O, no wall-clock time, finite floats, sorted maps. Record any production run and replay it offline to verify the exact value, trap, fuel, and peak memory.
+4. **Typed config to any format.** Write validated, testable configs in Morrow and materialize them directly to JSON, YAML, TOML, KDL, and JSON Schema (`morrow config eval|diff|schema`).
 
-## Why Morrow?
+## Why Morrow over Lua and Rhai
 
-- **Code that reads clearly.** Significant indentation, inferred types, immutable
-  bindings and expressions that return values keep everyday programs direct.
-- **Errors you can see.** `Option`, `Result` and exhaustive pattern matching make
-  absence and failure explicit, and the compiler checks that results are handled.
-- **Native programs.** Cranelift generates machine code and a Rust runtime supplies
-  memory management and services. Compiled programs run without the compiler.
-- **Tools in the box.** Formatter, REPL, source tests, documentation generator and
-  a language server ship with the compiler.
-- **A full-stack path.** The same typed application can run as supervised native
-  actors and as a reactive WebAssembly browser client over typed WebSockets.
+Measured head-to-head on Linux `x86_64` with every engine verified against an independent Python oracle ([`benchmarks/`](https://github.com/morrow-lang/morrow/tree/main/benchmarks)):
 
-## Projects
+| Workload | Morrow | Rhai 1.27.0 | Lua 5.5.1 | LuaJIT 2.1 |
+| --- | ---: | ---: | ---: | ---: |
+| Fresh sandbox (`cold_vm_new`) | **0.02 us** | 70.78 us (3,539x slower) | 7.17 us (358x slower) | 26.86 us (1,343x slower) |
+| Cold plugin call | **27.51 us** | 180.20 us (6.6x slower) | 25.00 us | 38.49 us (1.4x slower) |
+| Warm JSON + SHA-256 | **1.87 us** | 4.75 us (2.5x slower) | 50.11 us (26.8x slower) | 5.66 us (3.0x slower) |
+| Warm 50-branch completer | **21.40 us** | 82.05 us (3.8x slower) | 8.71 us | 4.86 us |
+| Stripped binary delta | **221 KiB** VM / **731 KiB** full | 1,585 KiB | 294 KiB | 606 KiB |
 
-| Repository | What it is |
-| --- | --- |
-| [**morrow**](https://github.com/morrow-lang/morrow) | The language: Rust compiler, Cranelift backend, runtime, LSP and CLI |
-| [**morrow-lang.github.io**](https://github.com/morrow-lang/morrow-lang.github.io) | Source for [morrow-lang.org](https://morrow-lang.org) |
+In production inside [zdeck](https://github.com/niklas-heer/zdeck), Morrow runs warm stepped shell completion plugins in **6.7 us p50** (`7.2 us p95`).
 
-## Try it
+## Batteries included, zero third-party dependencies
 
-You need **rustup** and a host compiler/linker (Xcode command-line tools on macOS,
-GCC/Clang with platform development libraries on Linux).
+- **16 pure standard library modules** (individually feature-gated in Rust): `std.data`, `std.json`, `std.yaml`, `std.toml`, `std.kdl`, `std.ini`, `std.duration`, `std.size`, `std.net`, `std.url`, `std.regex` (linear-time Thompson NFA), `std.semver`, `std.math`, `std.text`, `std.path`, `std.encoding`.
+- **Single-binary toolchain (`morrow`):** compiler, VM, formatter, `morrow test` with `mock`s, `morrow config eval|diff|schema`, `morrow reach`, `morrow replay`, `morrow bindgen --lang rust`, `morrow explain`, `morrow fix`, and zero-dependency `morrow lsp`.
+- **Editor integrations:** Tree-sitter grammar, VS Code extension (`.vsix`), Zed extension, plus Neovim and Helix configs.
+- **Zero-import WebAssembly:** Try the real compiler, all 16 stdlib modules, stepped VM, and config materializer live in your browser at [**morrow-lang.org/playground**](https://morrow-lang.org/playground) (`0` WASM host imports, ~379 KiB gzipped).
+
+## Quickstart
 
 ```sh
-git clone https://github.com/morrow-lang/morrow.git
-cd morrow
-cargo xtask build --release
-./bin/morrow run examples/tiny_cli.mr
+# Run a script or its embedded unit tests with mocks
+morrow run examples/hello.mr
+morrow test --lib zdeck=examples/zdeck.mr examples/zdeck_completer.mr
+
+# Materialize a typed Morrow config to YAML, TOML, KDL, JSON, or JSON Schema
+morrow config eval deploy.mr --format yaml --stamp -o deploy.yaml
+morrow config diff deploy_v1.mr deploy_v2.mr
+morrow config schema deploy.mr
+
+# Audit static host capabilities or generate typed Rust host bindings
+morrow reach --lib zdeck=examples/zdeck.mr examples/zdeck_completer.mr
+morrow bindgen --lang rust --mode stepped --interface examples/zdeck.mr --exports examples/zdeck_completer.mr --out src/bindings.rs
 ```
 
-## Status
+## Repositories
 
-**Early preview, with a working Rust implementation.** Native execution and release
-installation are verified on macOS ARM64 and Linux ARM64. Syntax and APIs are still
-evolving. See [what is verified](https://github.com/morrow-lang/morrow/blob/main/docs/RUST_WORKSPACE.md),
-[what remains](https://github.com/morrow-lang/morrow/blob/main/docs/RELEASE_READINESS.md)
-and the [language status across targets](https://github.com/morrow-lang/morrow/blob/main/docs/LANGUAGE_STATUS.md).
-
-Questions, bug reports and design discussion are welcome in
-[issues](https://github.com/morrow-lang/morrow/issues). Contributors should start
-with the [design](https://github.com/morrow-lang/morrow/blob/main/DESIGN.md),
-[roadmap](https://github.com/morrow-lang/morrow/blob/main/ROADMAP.md) and
-[decision record](https://github.com/morrow-lang/morrow/blob/main/DECISIONS.md).
-
-<sub>Released under the <a href="https://github.com/morrow-lang/morrow/blob/main/LICENSE">MIT License</a>.</sub>
+| Repository | Description |
+| --- | --- |
+| [**morrow-lang/morrow**](https://github.com/morrow-lang/morrow) | Core compiler, `#![no_std]` VM, 16-module stdlib, CLI, LSP, WASM runtime, C/C++/Zig/Go/Python/Swift bindings, conformance suite, benchmarks, and website |
+| [**morrow-lang/morrow-native**](https://github.com/morrow-lang/morrow-native) | Archived v1 standalone Cranelift/actor compiler prototype |
