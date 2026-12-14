@@ -20,7 +20,7 @@ Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary
 morrow run -e '"Straße".to_uppercase()'
 ```
 
-The result is `"STRASSE"`. To try the new [Unicode cursor functions](https://morrow-lang.org/docs.html#std-unicode), paste this into the [playground](https://morrow-lang.org/playground.html).
+The result is `"STRASSE"`. To try [Unicode cursor movement](https://morrow-lang.org/docs.html#std-unicode), open the [playground](https://morrow-lang.org/playground.html#tour) and select **Methods**. Replace the code with this example and click **Run main()**.
 
 ```morrow
 import std.unicode
