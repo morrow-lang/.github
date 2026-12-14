@@ -12,9 +12,13 @@
 
 Morrow is a small, statically typed language for scripts and plugins. Your app decides which functions a script can call and how much work and memory it can use. You can record a run, change the script and replay it offline without repeating calls to the outside world.
 
-## Try Morrow 1.3.0
+## Try Morrow 1.4.1
 
-Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.3.0).
+Open the [configuration playground](https://morrow-lang.org/playground.html#config). Change `Some(8080)` to `Some(443)`. The web port and firewall rule change together. Try `Some(65536)` to see the compiler reject an invalid port.
+
+In the [performance tests](https://github.com/morrow-lang/morrow/blob/v1.4.1/benchmarks/config/performance.md), the CLI planned a fleet of 1,024 services in 17.6 ms, down from 24.4 ms in 1.4.0.
+
+Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.4.1).
 
 ```sh
 morrow run -e '"Straße".to_uppercase()'
