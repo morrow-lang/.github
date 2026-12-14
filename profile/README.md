@@ -12,29 +12,34 @@
 
 Morrow is a small, statically typed language for scripts and plugins. Your app decides which functions a script can call and how much work and memory it can use. You can record a run, change the script and replay it offline without repeating calls to the outside world.
 
-## Try Morrow 1.2.0
+## Try Morrow 1.3.0
 
-Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.2.0).
+Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.3.0).
 
 ```sh
 morrow run -e '"Straße".to_uppercase()'
 ```
 
-The result is `"STRASSE"`. To try [Unicode cursor movement](https://morrow-lang.org/docs.html#std-unicode), open the [playground](https://morrow-lang.org/playground.html#tour) and select **Methods**. Replace the code with this example and click **Run main()**.
+The result is `"STRASSE"`. To try [recursive records](https://morrow-lang.org/docs.html#recursive-records), open the [playground](https://morrow-lang.org/playground.html#tour) and select **Methods**. Replace the code with this example and click **Run main()**.
 
 ```morrow
-import std.unicode
+record Section {
+    name: String,
+    children: List<Section> = [],
+}
 
-pub pure fn main() -> Int {
-    unicode.next_grapheme("👩🏽‍💻!", 0)
+pub fn main() -> Int {
+    let files = Section(name: "Files")
+    let menu = Section(name: "Start", children: [files])
+    menu.children.len()
 }
 ```
 
-The emoji takes 15 UTF-8 bytes. The function returns `15`, the position of the exclamation mark. An editor can move the cursor past the entire emoji in one step.
+The result is `1`. The start menu has one child. Its Files section uses the default empty list.
 
 ## Build with Morrow
 
-- [Embed the runtime](https://github.com/morrow-lang/morrow#embedding) with one of 17 host bindings. Pause a script while your app handles a request, then resume it with the result.
+- [Embed the runtime](https://github.com/morrow-lang/morrow#embedding) with one of 17 host bindings. Rust hosts can [reuse a session](https://morrow-lang.org/docs.html#rust-session) across plugin calls and keep a transcript when a call fails.
 - [Explore the standard library](https://morrow-lang.org/docs.html#stdlib) and its 27 modules. The [Zeile benchmarks](https://github.com/morrow-lang/morrow/blob/main/benchmarks/zeile.md) show how much fuel and memory editor plugins use on long lines.
 - [Write typed configuration](https://morrow-lang.org/config.html) and export JSON, YAML, TOML, KDL or JSON Schema.
 - [Set up your editor](https://github.com/morrow-lang/morrow/tree/main/editors) or [compare the benchmarks](https://github.com/morrow-lang/morrow/tree/main/benchmarks).
