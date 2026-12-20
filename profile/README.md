@@ -12,13 +12,13 @@
 
 Morrow is a small, statically typed language for scripts and plugins. Your app decides which functions a script can call and how much work and memory it can use. You can record a run, change the script and replay it offline without repeating calls to the outside world.
 
-## Try Morrow 1.4.1
+## Try Morrow 1.5.0
 
 Open the [configuration playground](https://morrow-lang.org/playground.html#config). Change `Some(8080)` to `Some(443)`. The web port and firewall rule change together. Try `Some(65536)` to see the compiler reject an invalid port.
 
-In the [performance tests](https://github.com/morrow-lang/morrow/blob/v1.4.1/benchmarks/config/performance.md), the CLI planned a fleet of 1,024 services in 17.6 ms, down from 24.4 ms in 1.4.0.
+Morrow 1.5.0 checks refined bindings inside contracts and `where` predicates, runs ten times as many simulation seeds (349,539,447 VM runs with zero failures), and proves the static prover's core rules with Kani. See the [1.5.0 changelog](https://github.com/morrow-lang/morrow/blob/main/CHANGELOG.md#150---2026-12-18).
 
-Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.4.1).
+Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.5.0).
 
 ```sh
 morrow run -e '"Straße".to_uppercase()'
@@ -43,7 +43,7 @@ The result is `1`. The start menu has one child. Its Files section uses the defa
 
 ## Build with Morrow
 
-- [Embed the runtime](https://github.com/morrow-lang/morrow#embedding) with one of 17 host bindings. Rust hosts can [reuse a session](https://morrow-lang.org/docs.html#rust-session) across plugin calls and keep a transcript when a call fails.
+- [Embed the runtime](https://github.com/morrow-lang/morrow#embedding) in Rust, C, C++, Zig, Go, Python, JavaScript/TypeScript, Swift, C#, or Java/Kotlin (plus experimental C ABI bindings). Rust hosts can [reuse a session](https://morrow-lang.org/docs.html#rust-session) across plugin calls and keep a transcript when a call fails.
 - [Explore the standard library](https://morrow-lang.org/docs.html#stdlib) and its 27 modules. The [Zeile benchmarks](https://github.com/morrow-lang/morrow/blob/main/benchmarks/zeile.md) show how much fuel and memory editor plugins use on long lines.
 - [Write typed configuration](https://morrow-lang.org/config.html) and export JSON, YAML, TOML, KDL or JSON Schema.
 - [Set up your editor](https://github.com/morrow-lang/morrow/tree/main/editors) or [compare the benchmarks](https://github.com/morrow-lang/morrow/tree/main/benchmarks).
