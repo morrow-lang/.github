@@ -12,13 +12,13 @@
 
 Morrow is a small, statically typed language for scripts and plugins. Your app decides which functions a script can call and how much work and memory it can use. You can record a run, change the script and replay it offline without repeating calls to the outside world.
 
-## Try Morrow 1.5.0
+## Try Morrow 1.5.1
 
 Open the [configuration playground](https://morrow-lang.org/playground.html#config). Change `Some(8080)` to `Some(443)`. The web port and firewall rule change together. Try `Some(65536)` to see the compiler reject an invalid port.
 
-Morrow 1.5.0 checks refined bindings inside contracts and `where` predicates, runs ten times as many simulation seeds (349,539,447 VM runs with zero failures), and proves the static prover's core rules with Kani. See the [1.5.0 changelog](https://github.com/morrow-lang/morrow/blob/main/CHANGELOG.md#150---2026-12-18).
+Morrow 1.5.1 lowers Linux binaries and PyPI wheels to glibc 2.28 (`manylinux_2_28`), adds `snapshot()`, `restore()` and `replay()` to `@morrow-lang/morrow`, switches `morrow init` to npm and PyPI, and proves the static prover's core rules with Kani in CI (alongside 349,539,447 simulation VM runs with zero failures). See the [1.5.1 changelog](https://github.com/morrow-lang/morrow/blob/main/CHANGELOG.md#151---2026-12-20).
 
-Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.5.0).
+Install the CLI with `brew install niklas-heer/tap/morrow` or [download a binary for Linux, macOS or Windows](https://github.com/morrow-lang/morrow/releases/tag/v1.5.1).
 
 ```sh
 morrow run -e '"Straße".to_uppercase()'
